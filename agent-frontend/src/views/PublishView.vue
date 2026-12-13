@@ -1,4 +1,5 @@
 <script setup>
+import { categories, conditions } from '@/utils/catalog'
 import { computed, onMounted, reactive, ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -29,10 +30,19 @@ const images = ref([])
 const form = reactive({
   title: '',
   price: 10,
+  categoryId: null,
+  conditionLevel: null,
+  originalPrice: null,
+  tradeLocation: '',
   description: ''
 })
 
 const rules = {
+  categoryId: [{ required: true, message: '请选择商品分类', trigger: 'change' }],
+  conditionLevel: [{ required: true, message: '请选择商品成色', trigger: 'change' }],
+  originalPrice: [{ validator: (_, value, done) => {
+    done(value != null && value < form.price ? new Error('原价不能低于售价') : undefined)
+  }, trigger: 'change' }],
   title: [
     {
       validator: (rule, value, callback) => {
@@ -125,6 +135,10 @@ async function submit() {
   const payload = {
     title: form.title.trim(),
     price: form.price,
+    categoryId: form.categoryId,
+    conditionLevel: form.conditionLevel,
+    originalPrice: form.originalPrice ?? null,
+    tradeLocation: form.tradeLocation.trim() || null,
     description: form.description.trim(),
     imageUrls: images.value.map((item) => item.raw).join(',')
   }
@@ -154,6 +168,10 @@ async function loadForEdit() {
       router.replace({ name: 'my-products' })
       return
     }
+    form.categoryId = product.categoryId ?? null
+    form.conditionLevel = product.conditionLevel ?? null
+    form.originalPrice = product.originalPrice == null ? null : Number(product.originalPrice)
+    form.tradeLocation = product.tradeLocation || ''
     form.title = product.title || ''
     form.price = Number(product.price) || 0.01
     form.description = product.description || ''
@@ -199,16 +217,27 @@ onMounted(loadForEdit)
             />
           </el-form-item>
 
-          <el-form-item label="价格（元）" prop="price">
-            <el-input-number
-              v-model="form.price"
-              :min="0.01"
-              :max="99999"
-              :precision="2"
-              :step="1"
-              controls-position="right"
-              class="price-input"
-            />
+          <div class="field-grid">
+            <el-form-item label="商品分类" prop="categoryId">
+              <el-select v-model="form.categoryId" placeholder="选择分类">
+                <el-option v-for="(name,i) in categories.slice(1)" :key="name" :label="name" :value="i+1" />
+              </el-select>
+            </el-form-item>
+            <el-form-item label="商品成色" prop="conditionLevel">
+              <el-select v-model="form.conditionLevel" placeholder="选择成色">
+                <el-option v-for="(name,i) in conditions.slice(1)" :key="name" :label="name" :value="i+1" />
+              </el-select>
+            </el-form-item>
+            <el-form-item label="售价（元）" prop="price">
+              <el-input-number v-model="form.price" :min="0.01" :max="99999" :precision="2" :controls="false" />
+            </el-form-item>
+            <el-form-item label="原价（选填）" prop="originalPrice">
+              <el-input-number v-model="form.originalPrice" :min="0.01" :max="99999999.99" :precision="2"
+                :controls="false" placeholder="购买时的价格" />
+            </el-form-item>
+          </div>
+          <el-form-item label="面交地点（选填）">
+            <el-input v-model="form.tradeLocation" maxlength="40" show-word-limit placeholder="如图书馆南门，建议选择公共场所" />
           </el-form-item>
 
           <el-form-item label="商品描述" prop="description">
@@ -290,6 +319,9 @@ onMounted(loadForEdit)
 </template>
 
 <style scoped>
+.field-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:16px; }
+.field-grid .el-input-number { width:100%; }
+@media(max-width:400px) { .field-grid { grid-template-columns:1fr; } }
 .publish-page {
   min-height: 100vh;
 }
@@ -325,10 +357,6 @@ onMounted(loadForEdit)
 .form-card :deep(.el-form-item__label) {
   font-weight: 600;
   color: var(--sp-text);
-}
-
-.price-input {
-  width: 220px;
 }
 
 /* 图片上传 */
@@ -460,10 +488,6 @@ onMounted(loadForEdit)
 
   .form-card :deep(.el-card__body) {
     padding: 20px 18px;
-  }
-
-  .price-input {
-    width: 100%;
   }
 
   .form-actions {

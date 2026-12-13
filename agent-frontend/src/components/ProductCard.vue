@@ -1,4 +1,5 @@
 <script setup>
+import ProductFacts from '@/components/ProductFacts.vue'
 import { computed, ref, watch } from 'vue'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -81,7 +82,8 @@ const timeText = computed(() => {
 
 function goDetail() {
   if (!props.product.id) return
-  router.push({ name: 'product-detail', params: { id: props.product.id } })
+  router.push({ name: 'product-detail', params: { id: props.product.id },
+    query: router.currentRoute.value.name === 'products' ? router.currentRoute.value.query : {} })
 }
 </script>
 
@@ -93,11 +95,11 @@ function goDetail() {
     tabindex="0"
     :aria-label="`查看商品详情：${product.title || '未命名商品'}`"
     @click="goDetail"
-    @keyup.enter="goDetail"
-    @keyup.space.prevent="goDetail"
+    @keyup.enter.self="goDetail"
+    @keydown.space.self.prevent="goDetail"
   >
     <div class="thumb">
-      <el-image v-if="image" :src="image" fit="cover" lazy class="thumb-img">
+      <el-image v-if="image" :src="image" :alt="product.title" fit="cover" lazy class="thumb-img">
         <template #placeholder>
           <div class="thumb-fallback">
             <el-icon><Picture /></el-icon>
@@ -139,17 +141,19 @@ function goDetail() {
 
     <div class="card-body">
       <h3 class="title" :title="product.title">{{ product.title || '未命名商品' }}</h3>
+      <ProductFacts :product="product" />
       <p class="desc">{{ product.description || '卖家还没有填写商品描述' }}</p>
 
       <div class="meta">
-        <span class="price"><em>¥</em>{{ priceText }}</span>
-        <span class="time">{{ timeText }}</span>
+        <span class="price"><em>¥</em>{{ priceText }}<del v-if="Number(product.originalPrice) > Number(product.price)">¥{{ Number(product.originalPrice).toFixed(2) }}</del></span>
+        <span class="time" :title="timeText">{{ timeText.slice(5,10) }}</span>
       </div>
     </div>
   </el-card>
 </template>
 
 <style scoped>
+.price del { display:inline-block; margin-left:7px; font-size:13px; font-weight:400; color:#717d75; }
 .product-card {
   height: 100%;
   border: 1px solid #e9ede8;
@@ -180,17 +184,17 @@ function goDetail() {
 .card-body { display: flex; flex-direction: column; min-height: 142px; padding: 15px 16px 16px; }
 .title { display: -webkit-box; overflow: hidden; color: #29372d; font-size: 14px; font-weight: 650; line-height: 1.55; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
 .desc { display: -webkit-box; min-height: 38px; margin-top: 5px; overflow: hidden; color: #89938b; font-size: 11px; line-height: 1.7; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-.meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; }
+.meta { display: flex; flex-wrap:wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; }
 .price { color: var(--sp-price); font-size: 20px; font-weight: 750; line-height: 1; letter-spacing: -.3px; }
 .price em { margin-right: 1px; font-size: 12px; font-style: normal; }
-.time { color: #a2aaa3; font-size: 10px; white-space: nowrap; }
+.time { color: #a2aaa3; font-size: 12px; white-space: nowrap; }
 @media (max-width: 760px) {
   .thumb { height: auto; aspect-ratio: 1.28; }
   .card-body { min-height: 130px; padding: 12px 12px 13px; }
-  .title { font-size: 12px; }
-  .desc { min-height: 35px; font-size: 10px; }
+  .title { font-size: 14px; }
+  .desc { display:none; font-size: 12px; }
   .price { font-size: 18px; }
-  .time { font-size: 9px; }
+  .time { font-size: 11px; }
   .status-tag { top: 8px; left: 8px; }
   .fav-btn { top: 7px; right: 7px; width: 30px; height: 30px; }
 }

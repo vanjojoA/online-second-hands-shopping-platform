@@ -1,4 +1,5 @@
 <script setup>
+import ProductFacts from '@/components/ProductFacts.vue'
 import { computed, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
@@ -62,7 +63,7 @@ const isMine = computed(() => {
 
 // 从「我的商品」点进来的，返回时回到我的商品页
 const fromMyProducts = computed(() => route.query.from === 'my-products')
-const backTarget = computed(() => (fromMyProducts.value ? '/my-products' : '/products'))
+const backTarget = computed(() => (fromMyProducts.value ? '/my-products' : { name: 'products', query: route.query }))
 const backLabel = computed(() => (fromMyProducts.value ? '返回我的商品' : '返回列表'))
 
 const sellerText = computed(() => (seller.value?.nickname || '卖').slice(0, 1))
@@ -284,8 +285,9 @@ watch(() => route.params.id, load, { immediate: true })
 
             <h1 class="title">{{ product.title || '未命名商品' }}</h1>
 
-            <div class="price"><em>¥</em>{{ priceText }}</div>
+            <div class="price"><em>¥</em>{{ priceText }}<del v-if="Number(product.originalPrice) > Number(product.price)">¥{{ Number(product.originalPrice).toFixed(2) }}</del></div>
 
+            <ProductFacts :product="product" />
             <p class="desc">{{ product.description || '卖家还没有填写商品描述' }}</p>
 
             <el-divider />
@@ -376,6 +378,7 @@ watch(() => route.params.id, load, { immediate: true })
 </template>
 
 <style scoped>
+.price del { display:inline-block; margin-left:7px; font-size:13px; font-weight:400; color:#717d75; }
 .detail-page {
   min-height: 100vh;
 }
