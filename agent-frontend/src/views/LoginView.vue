@@ -152,8 +152,8 @@ onMounted(() => {
   place-items: center;
   padding: 32px 20px;
   background:
-    radial-gradient(900px 500px at 12% 8%, rgba(79, 70, 229, 0.18), transparent 60%),
-    radial-gradient(800px 500px at 90% 92%, rgba(168, 85, 247, 0.16), transparent 60%),
+    radial-gradient(900px 500px at 12% 8%, rgba(39, 120, 82, 0.17), transparent 60%),
+    radial-gradient(800px 500px at 90% 92%, rgba(126, 177, 132, 0.18), transparent 60%),
     #eef1fb;
 }
 
@@ -177,7 +177,7 @@ onMounted(() => {
   gap: 36px;
   padding: 46px 44px;
   color: #fff;
-  background: linear-gradient(150deg, #4f46e5 0%, #6d5ce8 45%, #8b5cf6 100%);
+  background: linear-gradient(150deg, #16543b 0%, #267852 48%, #438b68 100%);
   overflow: hidden;
 }
 
