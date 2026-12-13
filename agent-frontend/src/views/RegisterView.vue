@@ -108,9 +108,9 @@ async function submit() {
   place-items: center;
   padding: 32px 20px;
   background:
-    radial-gradient(900px 500px at 12% 8%, rgba(79, 70, 229, 0.18), transparent 60%),
-    radial-gradient(800px 500px at 90% 92%, rgba(168, 85, 247, 0.16), transparent 60%),
-    #eef1fb;
+    radial-gradient(900px 500px at 12% 8%, rgba(39, 120, 82, 0.17), transparent 60%),
+    radial-gradient(800px 500px at 90% 92%, rgba(126, 177, 132, 0.18), transparent 60%),
+    #f0f5ef;
 }
 
 .register-card {

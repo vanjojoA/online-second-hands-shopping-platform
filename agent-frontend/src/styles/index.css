@@ -1,21 +1,21 @@
 :root {
   /* 主题色 */
-  --sp-primary: #4f46e5;
-  --sp-primary-dark: #4338ca;
-  --sp-bg: #f5f6fb;
-  --sp-text: #1f2430;
-  --sp-muted: #7c8394;
-  --sp-border: #e8eaf2;
-  --sp-price: #ff5a1f;
+  --sp-primary: #24724f;
+  --sp-primary-dark: #18583c;
+  --sp-bg: #f5f7f4;
+  --sp-text: #202b23;
+  --sp-muted: #78847b;
+  --sp-border: #e5eae5;
+  --sp-price: #e36f42;
 
   /* 覆盖 Element Plus 主色 */
-  --el-color-primary: #4f46e5;
-  --el-color-primary-light-3: #7c74ea;
-  --el-color-primary-light-5: #a5a0f0;
-  --el-color-primary-light-7: #cdcaf6;
-  --el-color-primary-light-8: #e0def9;
-  --el-color-primary-light-9: #f0effc;
-  --el-color-primary-dark-2: #4038b8;
+  --el-color-primary: #24724f;
+  --el-color-primary-light-3: #539372;
+  --el-color-primary-light-5: #81b096;
+  --el-color-primary-light-7: #b0cdbb;
+  --el-color-primary-light-8: #c9dccf;
+  --el-color-primary-light-9: #e4efe7;
+  --el-color-primary-dark-2: #18583c;
 }
 
 * {
@@ -61,6 +61,16 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #d3d7e3;
+  background: #ccd5cd;
   border-radius: 8px;
+}
+
+::selection {
+  color: #173f2c;
+  background: #cce5d3;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(36, 114, 79, .32);
+  outline-offset: 3px;
 }

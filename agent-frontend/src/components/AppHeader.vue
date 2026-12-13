@@ -131,14 +131,14 @@ watch(
 <template>
   <header class="app-header">
     <div class="header-inner">
-      <router-link to="/products" class="brand">
-        <span class="brand-mark">🛒</span>
+      <router-link to="/products" class="brand" aria-label="校园二手集市首页">
+        <span class="brand-mark"><el-icon><Goods /></el-icon></span>
         <span class="brand-name">校园二手集市</span>
       </router-link>
 
       <div class="header-right">
-        <el-button type="primary" round :icon="Plus" @click="router.push('/publish')">
-          发布商品
+        <el-button class="publish-btn" type="primary" round :icon="Plus" @click="router.push('/publish')">
+          <span class="publish-label">发布商品</span>
         </el-button>
 
         <el-badge
@@ -148,7 +148,7 @@ watch(
           :hidden="noticeUnread <= 0"
           class="icon-badge"
         >
-          <el-button circle :icon="Bell" class="icon-btn" title="系统通知" @click="router.push('/notifications')" />
+          <el-button circle :icon="Bell" class="icon-btn" title="系统通知" aria-label="系统通知" @click="router.push('/notifications')" />
         </el-badge>
 
         <el-badge
@@ -158,7 +158,7 @@ watch(
           :hidden="unread <= 0"
           class="icon-badge"
         >
-          <el-button circle :icon="ChatDotRound" class="icon-btn" title="私信" @click="router.push('/messages')" />
+          <el-button circle :icon="ChatDotRound" class="icon-btn" title="私信" aria-label="私信" @click="router.push('/messages')" />
         </el-badge>
 
         <template v-if="isLoggedIn">
@@ -195,100 +195,46 @@ watch(
   position: sticky;
   top: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid var(--sp-border);
+  background: rgba(255, 255, 255, .91);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(224, 232, 225, .9);
 }
-
 .header-inner {
-  max-width: 1200px;
+  width: min(100%, 1280px);
+  height: 68px;
   margin: 0 auto;
-  height: 64px;
-  padding: 0 24px;
+  padding: 0 32px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
 }
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 700;
-  font-size: 16px;
-  letter-spacing: 0.3px;
+.brand { display: flex; align-items: center; gap: 11px; font-weight: 750; font-size: 15px; letter-spacing: .1px; }
+.brand-mark { display: grid; place-items: center; width: 36px; height: 36px; color: #fff; border-radius: 12px; background: linear-gradient(145deg, #2d825c, #17573c); box-shadow: 0 5px 12px rgba(30, 103, 69, .18); font-size: 20px; }
+.brand-name { color: #24382b; }
+.header-right { display: flex; align-items: center; gap: 12px; }
+.publish-btn { min-height: 38px; padding-inline: 16px; box-shadow: 0 5px 13px rgba(36, 114, 79, .14); }
+.icon-badge { display: inline-flex; }
+.icon-btn { color: #526258; border-color: #e6ece7; background: #fff; }
+.icon-btn:hover { color: var(--sp-primary); border-color: #bad3c1; background: #f4f8f4; }
+.icon-badge :deep(.el-badge__content) { border: 2px solid #fff; }
+.user-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px; border-radius: 999px; cursor: pointer; transition: background .2s ease; outline: none; }
+.user-chip:hover { background: #f1f5f1; }
+.user-avatar { background: linear-gradient(135deg, #2b8159, #78a774); color: #fff; font-size: 13px; }
+.user-name { max-width: 120px; overflow: hidden; color: var(--sp-text); font-size: 13px; text-overflow: ellipsis; white-space: nowrap; }
+.arrow { color: var(--sp-muted); font-size: 12px; }
+@media (max-width: 760px) {
+  .header-inner { height: 62px; padding: 0 18px; }
+  .header-right { gap: 8px; }
+  .brand-name, .user-name { display: none; }
+  .brand-mark { width: 34px; height: 34px; }
 }
-
-.brand-mark {
-  font-size: 20px;
-}
-
-.header-right {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.icon-badge {
-  display: inline-flex;
-}
-
-.icon-btn {
-  color: #4a5164;
-}
-
-.icon-badge :deep(.el-badge__content) {
-  border: none;
-}
-
-.user-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 4px 10px 4px 4px;
-  border-radius: 999px;
-  cursor: pointer;
-  transition: background 0.2s ease;
-  outline: none;
-}
-
-.user-chip:hover {
-  background: #f1f3fa;
-}
-
-.user-avatar {
-  background: linear-gradient(135deg, #4f46e5, #8b5cf6);
-  color: #fff;
-  font-size: 13px;
-}
-
-.user-name {
-  font-size: 14px;
-  color: var(--sp-text);
-  max-width: 120px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.arrow {
-  color: var(--sp-muted);
-  font-size: 12px;
-}
-
-@media (max-width: 640px) {
-  .header-inner {
-    padding: 0 16px;
-  }
-
-  .brand-name,
-  .user-name {
-    display: none;
-  }
-
-  .header-right {
-    gap: 10px;
-  }
+@media (max-width: 420px) {
+  .header-inner { padding-inline: 12px; gap: 8px; }
+  .header-right { gap: 5px; }
+  .publish-btn { width: 38px; height: 38px; padding: 0; }
+  .publish-btn :deep(.el-icon) { margin: 0; }
+  .publish-label { display: none; }
+  .header-right > :deep(.el-button:not(.publish-btn)) { padding-inline: 10px; }
 }
 </style>

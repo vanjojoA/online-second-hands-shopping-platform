@@ -91,8 +91,10 @@ function goDetail() {
     shadow="hover"
     :body-style="{ padding: '0' }"
     tabindex="0"
+    :aria-label="`查看商品详情：${product.title || '未命名商品'}`"
     @click="goDetail"
     @keyup.enter="goDetail"
+    @keyup.space.prevent="goDetail"
   >
     <div class="thumb">
       <el-image v-if="image" :src="image" fit="cover" lazy class="thumb-img">
@@ -149,159 +151,49 @@ function goDetail() {
 
 <style scoped>
 .product-card {
-  border-radius: 16px;
-  border: 1px solid var(--sp-border);
-  overflow: hidden;
-  cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  outline: none;
-}
-
-.product-card:hover,
-.product-card:focus-visible {
-  transform: translateY(-4px);
-  box-shadow: 0 18px 40px rgba(31, 36, 48, 0.12);
-}
-
-.thumb {
-  position: relative;
-  height: 168px;
-  background: #f2f4fa;
-  overflow: hidden;
-}
-
-.thumb-img {
-  width: 100%;
   height: 100%;
-  display: block;
-  transition: transform 0.35s ease;
-}
-
-.product-card:hover .thumb-img {
-  transform: scale(1.04);
-}
-
-.thumb-fallback {
-  height: 168px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  color: #b3b9c9;
-  font-size: 12px;
-  background: linear-gradient(135deg, #f4f6fc, #eaeef9);
-}
-
-.thumb-fallback .el-icon {
-  font-size: 30px;
-}
-
-.status-tag {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  border-radius: 6px;
-}
-
-.fav-btn {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 30px;
-  height: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.9);
-  color: #8a90a0;
+  border: 1px solid #e9ede8;
+  border-radius: 17px;
+  overflow: hidden;
+  background: #fff;
   cursor: pointer;
-  box-shadow: 0 2px 8px rgba(31, 36, 48, 0.12);
-  transition: color 0.2s ease, transform 0.2s ease;
-  z-index: 2;
+  outline: none;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
-
-.fav-btn:hover {
-  transform: scale(1.08);
-  color: #f59e0b;
+.product-card:hover, .product-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: #d7e4d9;
+  box-shadow: 0 17px 34px rgba(31, 61, 42, .11);
 }
-
-.fav-btn.active {
-  color: #f59e0b;
+.thumb { position: relative; height: 190px; overflow: hidden; background: #f0f3ef; }
+.thumb-img { display: block; width: 100%; height: 100%; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.product-card:hover .thumb-img { transform: scale(1.055); }
+.thumb-fallback { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; color: #a5b0a7; background: linear-gradient(145deg, #f5f7f3, #e9eee8); font-size: 11px; }
+.thumb-fallback .el-icon { font-size: 28px; }
+.status-tag { position: absolute; top: 11px; left: 11px; border: 1px solid rgba(255,255,255,.64); border-radius: 999px; box-shadow: 0 3px 10px rgba(30,50,35,.1); }
+.fav-btn { position: absolute; top: 10px; right: 10px; z-index: 2; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid rgba(231,236,231,.8); border-radius: 50%; color: #6e7a70; background: rgba(255,255,255,.94); cursor: pointer; box-shadow: 0 3px 10px rgba(31,50,35,.11); transition: color .2s ease, transform .2s ease, background .2s ease; }
+.fav-btn:hover { transform: scale(1.08); color: #d98146; background: #fff; }
+.fav-btn.active { color: #df7445; }
+.fav-btn:disabled { cursor: wait; opacity: .65; }
+.thumb-hover { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: white; background: rgba(21, 52, 34, .34); font-size: 12px; letter-spacing: 1px; opacity: 0; pointer-events: none; transition: opacity .22s ease; }
+.product-card:hover .thumb-hover { opacity: 1; }
+.card-body { display: flex; flex-direction: column; min-height: 142px; padding: 15px 16px 16px; }
+.title { display: -webkit-box; overflow: hidden; color: #29372d; font-size: 14px; font-weight: 650; line-height: 1.55; -webkit-line-clamp: 1; -webkit-box-orient: vertical; }
+.desc { display: -webkit-box; min-height: 38px; margin-top: 5px; overflow: hidden; color: #89938b; font-size: 11px; line-height: 1.7; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 12px; }
+.price { color: var(--sp-price); font-size: 20px; font-weight: 750; line-height: 1; letter-spacing: -.3px; }
+.price em { margin-right: 1px; font-size: 12px; font-style: normal; }
+.time { color: #a2aaa3; font-size: 10px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .thumb { height: auto; aspect-ratio: 1.28; }
+  .card-body { min-height: 130px; padding: 12px 12px 13px; }
+  .title { font-size: 12px; }
+  .desc { min-height: 35px; font-size: 10px; }
+  .price { font-size: 18px; }
+  .time { font-size: 9px; }
+  .status-tag { top: 8px; left: 8px; }
+  .fav-btn { top: 7px; right: 7px; width: 30px; height: 30px; }
 }
-
-.thumb-hover {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 13px;
-  color: #fff;
-  letter-spacing: 1px;
-  background: rgba(31, 36, 48, 0.38);
-  opacity: 0;
-  transition: opacity 0.25s ease;
-  pointer-events: none;
-}
-
-.product-card:hover .thumb-hover {
-  opacity: 1;
-}
-
-.card-body {
-  padding: 14px 16px 16px;
-}
-
-.title {
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--sp-text);
-  display: -webkit-box;
-  -webkit-line-clamp: 1;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.desc {
-  margin-top: 6px;
-  min-height: 38px;
-  font-size: 12.5px;
-  line-height: 1.6;
-  color: var(--sp-muted);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.meta {
-  margin-top: 12px;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.price {
-  color: var(--sp-price);
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 1;
-}
-
-.price em {
-  font-style: normal;
-  font-size: 13px;
-  margin-right: 1px;
-}
-
-.time {
-  font-size: 12px;
-  color: #a4aab8;
-}
+@media (hover: none) { .thumb-hover { display: none; } }
+@media (prefers-reduced-motion: reduce) { .product-card, .thumb-img, .fav-btn, .thumb-hover { transition: none; } }
 </style>
